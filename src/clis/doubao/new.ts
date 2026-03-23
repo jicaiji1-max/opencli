@@ -1,16 +1,16 @@
 import { cli, Strategy } from '../../registry.js';
-import type { IPage } from '../../types.js';
 
 export const newCommand = cli({
   site: 'doubao',
   name: 'new',
   description: 'Start a new chat in Doubao AI',
-  domain: 'doubao',
-  strategy: Strategy.UI,
+  domain: 'www.doubao.com',
+  strategy: Strategy.COOKIE,
   browser: true,
+  navigateBefore: false,
   args: [],
   columns: ['Status'],
-  func: async (page: IPage) => {
+  func: async (page) => {
     // Try clicking the new chat button first
     const clicked = await page.evaluate(`
       (function() {

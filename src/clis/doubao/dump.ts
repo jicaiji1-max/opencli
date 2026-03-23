@@ -1,17 +1,17 @@
 import * as fs from 'fs';
 import { cli, Strategy } from '../../registry.js';
-import type { IPage } from '../../types.js';
 
 export const dumpCommand = cli({
   site: 'doubao',
   name: 'dump',
   description: 'Dump Doubao DOM and accessibility tree to /tmp/doubao-*.html',
-  domain: 'doubao',
-  strategy: Strategy.UI,
+  domain: 'www.doubao.com',
+  strategy: Strategy.COOKIE,
   browser: true,
+  navigateBefore: false,
   args: [],
   columns: ['Status', 'File'],
-  func: async (page: IPage) => {
+  func: async (page) => {
     const htmlPath = '/tmp/doubao-dom.html';
     const snapPath = '/tmp/doubao-snapshot.json';
 

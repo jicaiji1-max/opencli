@@ -4,9 +4,10 @@ export const sendCommand = cli({
   site: 'doubao',
   name: 'send',
   description: 'Send a message to Doubao AI chat',
-  domain: 'doubao',
-  strategy: Strategy.UI,
+  domain: 'www.doubao.com',
+  strategy: Strategy.COOKIE,
   browser: true,
+  navigateBefore: false,
   args: [
     { name: 'text', required: true, positional: true, help: 'Message text to send' },
   ],

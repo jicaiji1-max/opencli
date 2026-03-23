@@ -1,19 +1,19 @@
 import { cli, Strategy } from '../../registry.js';
-import type { IPage } from '../../types.js';
 
 export const askCommand = cli({
   site: 'doubao',
   name: 'ask',
   description: 'Send a message to Doubao and wait for the AI response',
-  domain: 'doubao',
-  strategy: Strategy.UI,
+  domain: 'www.doubao.com',
+  strategy: Strategy.COOKIE,
   browser: true,
+  navigateBefore: false,
   args: [
     { name: 'text', required: true, positional: true, help: 'Prompt to send' },
     { name: 'timeout', required: false, default: '30', help: 'Max seconds to wait for response (default: 30)' },
   ],
   columns: ['Role', 'Text'],
-  func: async (page: IPage, kwargs: any) => {
+  func: async (page, kwargs) => {
     const text = kwargs.text as string;
     const timeout = parseInt(kwargs.timeout as string, 10) || 30;
 
@@ -59,7 +59,6 @@ export const askCommand = cli({
     const pollInterval = 1;
     const maxPolls = Math.ceil(timeout / pollInterval);
     let response = '';
-    let phase: 'waiting' | 'streaming' = 'waiting';
 
     for (let i = 0; i < maxPolls; i++) {
       await page.wait(pollInterval);
@@ -87,15 +86,7 @@ export const askCommand = cli({
                              textEl.getAttribute('data-show-indicator') === 'true';
           
           if (isStreaming) {
-            // Get partial text
-            let text = '';
-            const children = textEl.querySelectorAll('div[dir]');
-            if (children.length > 0) {
-              text = Array.from(children).map(c => c.innerText || c.textContent || '').join('');
-            } else {
-              text = textEl.innerText?.trim() || textEl.textContent?.trim() || '';
-            }
-            return { phase: 'streaming', text: text.substring(0, 100) };
+            return { phase: 'streaming', text: null };
           }
           
           // Streaming complete - get full text
@@ -116,11 +107,6 @@ export const askCommand = cli({
       if (result.phase === 'done' && result.text) {
         response = result.text;
         break;
-      } else if (result.phase === 'streaming') {
-        // Stay in streaming phase, continue polling
-        phase = 'streaming';
-      } else {
-        phase = 'waiting';
       }
     }
 

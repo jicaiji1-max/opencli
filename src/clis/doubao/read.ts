@@ -4,9 +4,10 @@ export const readCommand = cli({
   site: 'doubao',
   name: 'read',
   description: 'Read chat history from Doubao AI',
-  domain: 'doubao',
-  strategy: Strategy.UI,
+  domain: 'www.doubao.com',
+  strategy: Strategy.COOKIE,
   browser: true,
+  navigateBefore: false,
   columns: ['Role', 'Text'],
   func: async (page) => {
     const messages = await page.evaluate(`
