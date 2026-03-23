@@ -1,14 +1,13 @@
-import * as fs from 'fs';
+import * as fs from 'node:fs';
 import { cli, Strategy } from '../../registry.js';
 
 export const dumpCommand = cli({
-  site: 'doubao',
+  site: 'doubao-app',
   name: 'dump',
-  description: 'Dump Doubao DOM and accessibility tree to /tmp/doubao-*.html',
-  domain: 'www.doubao.com',
-  strategy: Strategy.COOKIE,
+  description: 'Dump Doubao desktop app DOM and snapshot to /tmp for debugging',
+  domain: 'doubao-app',
+  strategy: Strategy.UI,
   browser: true,
-  navigateBefore: false,
   args: [],
   columns: ['Status', 'File'],
   func: async (page) => {

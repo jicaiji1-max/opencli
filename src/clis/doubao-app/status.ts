@@ -1,13 +1,12 @@
 import { cli, Strategy } from '../../registry.js';
 
 export const statusCommand = cli({
-  site: 'doubao',
+  site: 'doubao-app',
   name: 'status',
-  description: 'Check Doubao chat page availability',
-  domain: 'www.doubao.com',
-  strategy: Strategy.COOKIE,
+  description: 'Check CDP connection to Doubao desktop app',
+  domain: 'doubao-app',
+  strategy: Strategy.UI,
   browser: true,
-  navigateBefore: false,
   args: [],
   columns: ['Status', 'Url', 'Title'],
   func: async (page) => {
